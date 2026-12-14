@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SkillSwap — Peer Skill Exchange &amp; Time-Credit Platform</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="sidebarBackdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+
+    <!-- Left Navigation Sidebar -->
+    <aside id="sidebar" class="sidebar" aria-label="Primary Navigation">
+      <div class="sidebar-top">
+        <a href="#home" class="brand" data-nav="home">
+          <div class="brand-logo" aria-hidden="true">
+            <svg viewBox="0 0 64 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="logoGrad" x1="4" y1="8" x2="60" y2="38" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#34D399" />
+                  <stop offset="50%" stop-color="#2DD4BF" />
+                  <stop offset="100%" stop-color="#60A5FA" />
+                </linearGradient>
+              </defs>
+              <!-- Graduation cap on top -->
+              <path d="M32 3L46 9.5L32 16L18 9.5L32 3Z" fill="#E2E8F0" />
+              <path d="M23 12.2V17.5C23 19.5 27 21.5 32 21.5C37 21.5 41 19.5 41 17.5V12.2L32 16.3L23 12.2Z" fill="#94A3B8" />
+              <path d="M44 10.5V17.5" stroke="#FBBF24" stroke-width="2" stroke-linecap="round" />
+              <circle cx="44" cy="18.5" r="1.6" fill="#FBBF24" />
+              <!-- Infinity swap ribbon -->
+              <path d="M18.5 19C11.6 19 6 24.1 6 30.5C6 36.9 11.6 42 18.5 42C24.8 42 29.2 36.5 32 31.5C34.8 26.5 39.2 21 45.5 21C52.4 21 58 26.1 58 32.5C58 38.9 52.4 42 45.5 42C39.2 42 35.1 37.6 32 32.5" stroke="url(#logoGrad)" stroke-width="5.5" stroke-linecap="round" />
+            </svg>
+          </div>
+          <div class="brand-text">
+            <span class="brand-name">SkillSwap</span>
+            <span class="brand-tagline">Teach · Learn · Grow</span>
+          </div>
+        </a>
+
+        <nav class="sidebar-nav">
+          <button class="nav-item active" data-nav="home">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6.5h-5V21H4a1 1 0 0 1-1-1v-9.5z"/></svg>
+            <span>Home</span>
+          </button>
+          <button class="nav-item" data-nav="marketplace">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.35-4.35"/></svg>
+            <span>Marketplace</span>
+            <span class="nav-pill-count" id="navSwapCount">4</span>
+          </button>
+          <button class="nav-item" data-nav="book-session">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v4M16 2v4"/><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M3 10h18M9 15l2 2 4-4"/></svg>
+            <span>Book a Session</span>
+          </button>
+          <button class="nav-item" data-nav="wallet">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg>
+            <span>My Wallet</span>
+          </button>
+          <button class="nav-item" data-nav="buy-credits">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>
+            <span>Buy Credits</span>
+          </button>
+          <button class="nav-item" data-nav="sessions">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+            <span>My Sessions</span>
+            <span class="nav-pill-count" id="navSessionsCount">2</span>
+          </button>
+          <button class="nav-item" data-nav="mentor">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            <span>Mentor Desk</span>
+            <span class="nav-pill-dot" id="navMentorDot" title="Pending learner requests"></span>
+          </button>
+        </nav>
+
+        <div class="sidebar-divider"></div>
+
+        <!-- User Profile Box -->
+        <div class="sidebar-profile">
+          <div class="avatar-ring">
+            <div class="avatar-circle" id="sidebarAvatar">RB</div>
+            <span class="online-dot"></span>
+          </div>
+          <div class="profile-meta">
+            <div class="profile-name" id="sidebarUserName">Ranit Biswas</div>
+            <div class="profile-roll" id="sidebarUserRoll">Roll No. 2601040081</div>
+          </div>
+        </div>
+
+        <button class="sidebar-credits-btn" data-nav="wallet">
+          <span class="coin-badge">★</span>
+          <span class="credits-label"><strong id="sidebarCredits">10</strong> Credits</span>
+          <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m9 18 6-6-6-6"/></svg>
+        </button>
+      </div>
+
+      <!-- Bottom Rocket Promo Card -->
+      <div class="sidebar-promo" role="button" tabindex="0" id="sidebarPromoBtn">
+        <div class="promo-rocket" aria-hidden="true">
+          <svg viewBox="0 0 64 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="14" cy="14" r="1.5" fill="#7CF4B8" />
+            <circle cx="52" cy="12" r="1.5" fill="#FBBF24" />
+            <circle cx="48" cy="36" r="1.2" fill="#60A5FA" />
+            <path d="M24 41L19 49L27 44" fill="#F97316" />
+            <path d="M36 9C44 9 49 16 49 24C49 31 44 37 36 39L24 27C26 19 30 9 36 9Z" fill="#F8FAFC" />
+            <path d="M36 9C41 9 46 13 48 19L38 19C36 14 35 11 36 9Z" fill="#EF4444" />
+            <circle cx="38" cy="24" r="4.5" fill="#38BDF8" stroke="#0F172A" stroke-width="2" />
+            <path d="M25 27L18 29L22 36" fill="#3B82F6" />
+            <path d="M36 39L34 46L27 42" fill="#3B82F6" />
+          </svg>
+        </div>
+        <p class="promo-title">Share Skills,<br />Grow Together!</p>
+        <span class="promo-sub">Click to post a skill →</span>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Area -->
+    <div class="workspace">
+      <!-- Top Header Bar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="mobileMenuBtn" class="icon-btn mobile-only" aria-label="Open navigation menu">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
+          </button>
+          <div class="global-search">
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.35-4.35"/></svg>
+            <input id="globalSearchInput" type="search" placeholder="Search skills, mentors, or swap offers..." autocomplete="off" />
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <button id="openOfferSkillBtn" class="btn-teach-pill">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14"/></svg>
+            <span>Teach / Swap</span>
+          </button>
+
+          <div class="popover-anchor">
+            <button id="notifBtn" class="icon-btn" aria-label="Notifications">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+              <span class="notif-badge" id="notifCount">2</span>
+            </button>
+            <div id="notifPopover" class="popover-panel hidden" role="dialog" aria-label="Notifications">
+              <div class="popover-head">
+                <strong>Notifications</strong>
+                <button id="markReadBtn" class="link-btn">Mark all read</button>
+              </div>
+              <div id="notifList" class="notif-list"></div>
+            </div>
+          </div>
+
+          <button id="themeToggleBtn" class="icon-btn" aria-label="Toggle dark mode" title="Switch Light / Dark mode">
+            <svg id="sunIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+            <svg id="moonIcon" class="hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          </button>
+
+          <div class="popover-anchor">
+            <button id="userMenuBtn" class="user-pill">
+              <span class="user-pill-avatar" id="topbarAvatar">RB</span>
+              <span class="user-pill-name" id="topbarUserName">Ranit</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div id="userPopover" class="popover-panel hidden" role="menu">
+              <div class="user-popover-info">
+                <strong id="menuUserName">Ranit Biswas</strong>
+                <span id="menuUserMeta">Roll No. 2601040081 · B.Tech CSE</span>
+              </div>
+              <div class="member-switch-box">
+                <label for="demoMemberSelect">Switch Demo Member</label>
+                <select id="demoMemberSelect" aria-label="Switch active demo member"></select>
+              </div>
+              <button class="popover-action" data-nav="book-session">Book a Session</button>
+              <button class="popover-action" data-nav="buy-credits">Buy Demo Credits</button>
+              <button class="popover-action" data-nav="mentor">My Teaching Offers</button>
+              <button class="popover-action" data-nav="wallet">Credit History (<span id="menuCredits">10</span> Cr)</button>
+              <button class="popover-action" id="resetDemoBtn">Reset Demo Data</button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main View Container -->
+      <main class="main-content">
+        <!-- ==================== VIEW: HOME ==================== -->
+        <section id="view-home" class="view-section active">
+          <div class="dashboard-grid">
+            <!-- Left / Center Primary Column -->
+            <div class="primary-col">
+              <!-- Hero Banner -->
+              <div class="hero-banner hero-entrance">
+                <div class="hero-float-shapes" aria-hidden="true">
+                  <span class="float-shape shape-1"></span>
+                  <span class="float-shape shape-2"></span>
+                  <span class="float-shape shape-3"></span>
+                </div>
+                <div class="hero-copy">
+                  <div class="hero-badge-row">
+                    <div class="hero-badge-pill">⇄ Peer-to-Peer Mutual Learning</div>
+                    <div class="hero-roll-pill" id="heroRollBadge">Roll No. 2601040081</div>
+                  </div>
+                  <h1 class="hero-title">Skill<span>Swap</span></h1>
+                  <p class="hero-subtitle">Peer Skill Exchange &amp; Time-Credit Platform</p>
+                  <p class="hero-tagline">Teach <strong>one hour</strong>. Learn <strong>one hour</strong> — or swap skills 1-on-1!</p>
+                  <div class="hero-cta-row">
+                    <button class="btn-primary-dark" data-nav="marketplace">
+                      <span>Explore Marketplace</span>
+                      <span aria-hidden="true">→</span>
+                    </button>
+                    <button class="btn-secondary-glass" data-nav="book-session">
+                      <span>📅 Book a Session</span>
+                    </button>
+                  </div>
+                </div>
+                <div class="hero-illustration" aria-hidden="true">
+                  <!-- Crisp bespoke peer learning & high-five SVG illustration -->
+                  <svg viewBox="0 0 360 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="180" cy="48" r="24" fill="#FEF08A" opacity="0.9" />
+                    <path d="M180 30C172 30 166 36 166 44C166 49 169 53 173 55V60H187V55C191 53 194 49 194 44C194 36 188 30 180 30Z" fill="#FACC15" />
+                    <rect x="175" y="61" width="10" height="4" rx="2" fill="#94A3B8" />
+                    <path d="M180 14V20M152 44H158M202 44H208M160 24L164 28M200 24L196 28" stroke="#F59E0B" stroke-width="2.5" stroke-linecap="round" />
+                    <!-- Left student (green hoodie) -->
+                    <path d="M56 210C56 168 78 144 108 144C130 144 146 158 153 176L164 114L177 118L165 190L148 210H56Z" fill="#10B981" />
+                    <circle cx="104" cy="112" r="26" fill="#FDBA74" />
+                    <path d="M78 106C78 86 94 74 114 76C128 78 135 89 131 103C122 96 104 94 86 105L78 106Z" fill="#1E293B" />
+                    <circle cx="98" cy="112" r="2.5" fill="#1E293B" />
+                    <circle cx="114" cy="112" r="2.5" fill="#1E293B" />
+                    <path d="M101 122C105 125 110 125 114 121" stroke="#9A3412" stroke-width="2.2" stroke-linecap="round" />
+                    <!-- Right student (amber/cream top) -->
+                    <path d="M304 210C304 168 282 144 252 144C230 144 214 158 207 176L196 114L183 118L195 190L212 210H304Z" fill="#FBBF24" />
+                    <path d="M234 94C234 78 248 72 264 76C282 80 292 98 288 128C280 122 276 112 274 104L234 94Z" fill="#0F172A" />
+                    <circle cx="256" cy="112" r="24" fill="#FED7AA" />
+                    <path d="M232 108C234 90 250 84 268 90C274 92 278 98 280 106C268 101 250 100 232 108Z" fill="#0F172A" />
+                    <circle cx="247" cy="113" r="2.4" fill="#1E293B" />
+                    <circle cx="262" cy="113" r="2.4" fill="#1E293B" />
+                    <path d="M249 122C253 125 258 125 261 121" stroke="#9A3412" stroke-width="2.2" stroke-linecap="round" />
+                    <!-- High-five hands -->
+                    <circle cx="180" cy="108" r="10" fill="#FED7AA" />
+                    <path d="M168 95L162 88M180 90V82M192 95L198 88" stroke="#F59E0B" stroke-width="2.5" stroke-linecap="round" />
+                    <!-- Two laptops -->
+                    <path d="M98 184H162L152 212H88L98 184Z" fill="#1E293B" />
+                    <rect x="88" y="210" width="80" height="6" rx="3" fill="#475569" />
+                    <path d="M200 184H264L274 212H210L200 184Z" fill="#1E293B" />
+                    <rect x="194" y="210" width="80" height="6" rx="3" fill="#475569" />
+                  </svg>
+                </div>
+              </div>
+
+              <!-- Filter Controls Bar -->
+              <div class="filter-bar">
+                <div class="filter-selects">
+                  <select id="categoryFilter" class="filter-pill filter-pill-green" aria-label="Filter by category">
+                    <option value="all">All Categories</option>
+                    <option value="Programming">Programming</option>
+                    <option value="Web Dev">Web Dev</option>
+                    <option value="Design">Design</option>
+                    <option value="Data & AI">Data &amp; AI</option>
+                  </select>
+
+                  <select id="levelFilter" class="filter-pill" aria-label="Filter by level">
+                    <option value="all">All Levels</option>
+                    <option value="Beginner">Beginner</option>
+                    <option value="Intermediate">Intermediate</option>
+                    <option value="Advanced">Advanced</option>
+                  </select>
+
+                  <select id="sortFilter" class="filter-pill" aria-label="Sort skills">
+                    <option value="featured">Sort by: Featured</option>
+                    <option value="rating">Sort by: Rating</option>
+                    <option value="credits-asc">Lowest Credits</option>
+                    <option value="slots-desc">Most Slots Open</option>
+                    <option value="swap-match">Best Swap Matches</option>
+                  </select>
+
+                  <button id="swapMatchChip" class="filter-chip" title="Show skills where mentor wants to learn what you teach">
+                    ⇄ Swap Matches You
+                  </button>
+                </div>
+
+                <div class="inline-search">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.35-4.35"/></svg>
+                  <input id="homeSearchInput" type="search" placeholder="Search..." autocomplete="off" />
+                </div>
+              </div>
+
+              <!-- Skill Marketplace Section -->
+              <div class="surface-card marketplace-panel reveal-on-scroll" id="marketplaceCarouselWrap">
+                <div class="section-header">
+                  <div class="section-title-group">
+                    <div class="section-icon-box">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5M12 22V12"/></svg>
+                    </div>
+                    <div>
+                      <h2>Skill Marketplace</h2>
+                      <p>Learn from fellow students via Time-Credits or 1-on-1 Skill Swaps</p>
+                    </div>
+                  </div>
+                  <div class="carousel-header-controls">
+                    <div class="carousel-arrows" aria-label="Carousel navigation">
+                      <button type="button" id="carouselPrevBtn" class="carousel-arrow-btn" aria-label="Previous skills">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m15 18-6-6 6-6"/></svg>
+                      </button>
+                      <button type="button" id="carouselNextBtn" class="carousel-arrow-btn" aria-label="Next skills">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m9 18 6-6-6-6"/></svg>
+                      </button>
+                    </div>
+                    <button class="view-all-link" data-nav="marketplace">View All →</button>
+                  </div>
+                </div>
+
+                <div id="marketplaceCarouselViewport" class="carousel-viewport" tabindex="0" aria-roledescription="carousel" aria-label="Skill Marketplace offers">
+                  <div id="homeSkillsGrid" class="carousel-track"></div>
+                </div>
+                <div id="carouselDots" class="carousel-dots" role="tablist" aria-label="Skill slides"></div>
+              </div>
+            </div>
+
+            <!-- Right Summary Column -->
+            <aside class="secondary-col">
+              <!-- Credit Wallet Card -->
+              <div class="wallet-card">
+                <div class="wallet-card-content">
+                  <div class="wallet-label">
+                    <span class="wallet-icon-pill">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg>
+                    </span>
+                    <span>Your Credit Wallet</span>
+                  </div>
+                  <div class="wallet-balance">
+                    <span id="walletCardCredits">10</span> Credits
+                  </div>
+                  <p class="wallet-hint">1 Credit = 20–30 min peer mentoring</p>
+                  <button class="btn-white-pill" data-nav="wallet">View Details →</button>
+                </div>
+                <div class="wallet-coins-art" aria-hidden="true">
+                  <svg viewBox="0 0 90 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M15 36L38 18L52 27L76 8" stroke="#6EE7B7" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+                    <path d="M64 8H76V20" stroke="#6EE7B7" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+                    <ellipse cx="42" cy="86" rx="18" ry="6" fill="#D97706" />
+                    <rect x="24" y="74" width="36" height="12" fill="#F59E0B" />
+                    <ellipse cx="42" cy="74" rx="18" ry="6" fill="#FDE047" />
+                    <rect x="24" y="62" width="36" height="12" fill="#F59E0B" />
+                    <ellipse cx="42" cy="62" rx="18" ry="6" fill="#FEF08A" />
+                    <ellipse cx="70" cy="88" rx="15" ry="5" fill="#D97706" />
+                    <rect x="55" y="76" width="30" height="12" fill="#F59E0B" />
+                    <ellipse cx="70" cy="76" rx="15" ry="5" fill="#FDE047" />
+                    <ellipse cx="70" cy="65" rx="15" ry="5" fill="#FEF08A" />
+                  </svg>
+                </div>
+              </div>
+
+              <!-- Upcoming Sessions Card -->
+              <div class="surface-card upcoming-card">
+                <div class="card-head-row">
+                  <div class="card-head-title">
+                    <span class="mini-cal-icon">📅</span>
+                    <h3>Upcoming Sessions</h3>
+                  </div>
+                  <button class="view-all-link" data-nav="sessions">View All →</button>
+                </div>
+                <div id="homeUpcomingList" class="upcoming-list"></div>
+              </div>
+
+              <!-- Level Up Promo Card -->
+              <div class="levelup-card">
+                <div class="levelup-copy">
+                  <h3>Level Up<br />Your Skills!</h3>
+                  <p>Learn. Teach. Earn Credits.</p>
+                  <button class="btn-white-pill" id="levelUpStartBtn">Get Started →</button>
+                </div>
+                <div class="trophy-art" aria-hidden="true">
+                  <svg viewBox="0 0 84 88" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M24 22H12C12 34 17 42 26 44" stroke="#FBBF24" stroke-width="5" stroke-linecap="round" />
+                    <path d="M60 22H72C72 34 67 42 58 44" stroke="#FBBF24" stroke-width="5" stroke-linecap="round" />
+                    <path d="M23 16H61V34C61 46 52 55 42 55C32 55 23 46 23 34V16Z" fill="#FACC15" />
+                    <path d="M28 20H40V36C40 44 36 49 32 51C29 46 28 40 28 34V20Z" fill="#FEF08A" opacity="0.55" />
+                    <rect x="37" y="54" width="10" height="14" fill="#EAB308" />
+                    <rect x="26" y="68" width="32" height="10" rx="3" fill="#B45309" />
+                    <rect x="30" y="65" width="24" height="5" rx="2" fill="#FDE047" />
+                  </svg>
+                </div>
+              </div>
+            </aside>
+          </div>
+
+          <!-- Bottom Community Stats Strip -->
+          <div class="stats-strip reveal-on-scroll" id="statsStrip">
+            <div class="stat-card stat-lavender">
+              <div class="stat-icon">👥</div>
+              <div>
+                <div class="stat-value" data-stat-target="1200" data-stat-suffix="+" data-stat-format="comma">1,200+</div>
+                <div class="stat-label">Active Members</div>
+              </div>
+            </div>
+            <div class="stat-card stat-mint">
+              <div class="stat-icon">⭐</div>
+              <div>
+                <div class="stat-value" data-stat-target="4.8" data-stat-decimals="1">4.8</div>
+                <div class="stat-label">Average Rating</div>
+              </div>
+            </div>
+            <div class="stat-card stat-sky">
+              <div class="stat-icon">⇄</div>
+              <div>
+                <div class="stat-value" id="statExchangedCount" data-stat-target="50" data-stat-suffix="K+">50K+</div>
+                <div class="stat-label">Skills Exchanged</div>
+              </div>
+            </div>
+            <div class="stat-card stat-amber">
+              <div class="stat-icon">🏆</div>
+              <div>
+                <div class="stat-value" data-stat-target="100" data-stat-suffix="%">100%</div>
+                <div class="stat-label">Fair &amp; Transparent</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== VIEW: MARKETPLACE & PEER SWAP BOARD ==================== -->
+        <section id="view-marketplace" class="view-section">
+          <div class="view-header-banner">
+            <div>
+              <h1>Marketplace &amp; Peer Swap Board</h1>
+              <p>Learn directly from students, propose 1-on-1 skill swaps, or teach someone who needs your expertise.</p>
+            </div>
+            <div class="view-header-actions">
+              <button class="btn-secondary-outline" id="postLearnReqBtn">+ Post What I Want to Learn</button>
+              <button class="btn-primary-dark" id="mktOfferSkillBtn">+ Offer a Skill</button>
+            </div>
+          </div>
+
+          <div class="tabs-bar">
+            <button class="tab-pill active" data-mkt-tab="offers">Available Mentors (<span id="mktOffersCount">6</span>)</button>
+            <button class="tab-pill" data-mkt-tab="requests">Peers Looking to Learn (<span id="mktRequestsCount">4</span>)</button>
+          </div>
+
+          <div id="mktOffersTab" class="mkt-tab-panel active">
+            <div id="fullMarketplaceGrid" class="skills-grid skills-grid-3"></div>
+          </div>
+
+          <div id="mktRequestsTab" class="mkt-tab-panel">
+            <div id="peerRequestsGrid" class="requests-grid"></div>
+          </div>
+        </section>
+
+        <!-- ==================== VIEW: BOOK A SESSION DESK ==================== -->
+        <section id="view-book-session" class="view-section">
+          <div class="view-header-banner">
+            <div>
+              <h1>Book a Session</h1>
+              <p>Select a peer mentor, choose an open future date &amp; time slot, and confirm your booking with Time-Credits.</p>
+            </div>
+            <div class="view-header-actions">
+              <div class="desk-balance-pill">
+                Wallet: <strong id="deskWalletBalance">10</strong> Credits
+              </div>
+              <div class="desk-balance-pill">
+                Active Bookings: <strong id="deskActiveBookingsCount">2</strong> / 3
+              </div>
+            </div>
+          </div>
+
+          <div class="filter-bar" style="margin-bottom: 16px;">
+            <div class="filter-selects">
+              <select id="deskCategoryFilter" class="filter-pill filter-pill-green" aria-label="Filter booking desk by category">
+                <option value="all">All Categories</option>
+                <option value="Programming">Programming</option>
+                <option value="Web Dev">Web Dev</option>
+                <option value="Design">Design</option>
+                <option value="Data & AI">Data &amp; AI</option>
+              </select>
+              <select id="deskLevelFilter" class="filter-pill" aria-label="Filter booking desk by difficulty">
+                <option value="all">All Difficulty Levels</option>
+                <option value="Beginner">Beginner</option>
+                <option value="Intermediate">Intermediate</option>
+                <option value="Advanced">Advanced</option>
+              </select>
+            </div>
+            <div class="inline-search" style="min-width: 240px;">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.35-4.35"/></svg>
+              <input id="deskSearchInput" type="search" placeholder="Search skills or mentors..." autocomplete="off" style="width:100%" />
+            </div>
+          </div>
+
+          <div class="booking-desk-layout reveal-on-scroll">
+            <!-- Left: Available Mentors & Offers -->
+            <div class="surface-card">
+              <div class="section-header">
+                <div class="section-title-group">
+                  <div>
+                    <h2>Available Mentors &amp; Skill Offers</h2>
+                    <p>Click any mentor card to load their skill and open time slots into the booking desk</p>
+                  </div>
+                </div>
+              </div>
+              <div id="deskOffersList" class="desk-offers-grid"></div>
+            </div>
+
+            <!-- Right: Step-by-Step Booking Panel -->
+            <div class="surface-card booking-desk-panel">
+              <div class="section-header" style="margin-bottom: 12px;">
+                <div class="section-title-group">
+                  <div>
+                    <h2>Session Booking Form</h2>
+                    <p>Complete steps 1–5 to generate your Booking ID</p>
+                  </div>
+                </div>
+              </div>
+
+              <div id="deskAlertBox" class="desk-alert hidden" role="alert"></div>
+              <div id="deskConfirmCard" class="desk-confirm-card hidden" aria-live="polite"></div>
+
+              <form id="deskBookingForm" class="modal-form">
+                <div class="form-field">
+                  <label for="deskSkillSelect">1. Select Skill</label>
+                  <select id="deskSkillSelect" required></select>
+                </div>
+
+                <div class="form-field">
+                  <label for="deskMentorSelect">2. Select Mentor</label>
+                  <select id="deskMentorSelect" required></select>
+                </div>
+
+                <div class="form-field">
+                  <label for="deskSlotSelect">3. Choose Date &amp; Time Slot</label>
+                  <select id="deskSlotSelect" required></select>
+                </div>
+
+                <div id="deskSessionSummary" class="desk-summary-box"></div>
+
+                <div class="form-field">
+                  <label for="deskNotesInput">Learning Goal / Topic Notes (Optional)</label>
+                  <textarea id="deskNotesInput" rows="2" placeholder="What would you like to focus on during this session?"></textarea>
+                </div>
+
+                <button type="submit" id="deskConfirmBtn" class="btn-primary-dark" style="width: 100%; padding: 12px;">
+                  Confirm Booking &amp; Deduct Credits →
+                </button>
+              </form>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== VIEW: MY WALLET ==================== -->
+        <section id="view-wallet" class="view-section">
+          <div class="view-header-banner">
+            <div>
+              <h1>My Time-Credit Wallet</h1>
+              <p>Earn credits every time you teach a peer. Spend them to learn new skills — or buy demo packs anytime.</p>
+            </div>
+            <div class="view-header-actions">
+              <button class="btn-secondary-outline" data-nav="buy-credits">+ Buy Credits (Demo)</button>
+              <button class="btn-primary-dark" data-nav="mentor">Teach a Skill to Earn +</button>
+            </div>
+          </div>
+
+          <div class="wallet-summary-grid">
+            <div class="wallet-card wallet-card-wide">
+              <div class="wallet-card-content">
+                <div class="wallet-label">Available Balance</div>
+                <div class="wallet-balance"><span id="walletDetailBalance">10</span> Credits</div>
+                <p class="wallet-hint">Equal to ~5 hours of 1-on-1 peer learning</p>
+              </div>
+            </div>
+            <div class="surface-card metric-box">
+              <span class="metric-tag metric-green">Teaching</span>
+              <strong id="walletHoursTaught">6 hrs</strong>
+              <p>Total hours you taught peers</p>
+            </div>
+            <div class="surface-card metric-box">
+              <span class="metric-tag metric-blue">Learning</span>
+              <strong id="walletHoursLearned">4 hrs</strong>
+              <p>Total hours you learned from peers</p>
+            </div>
+            <div class="surface-card metric-box">
+              <span class="metric-tag metric-purple">Rating</span>
+              <strong>4.9 ★</strong>
+              <p>Peer mentor feedback score</p>
+            </div>
+          </div>
+
+          <div class="surface-card reveal-on-scroll">
+            <div class="section-header">
+              <div class="section-title-group">
+                <div>
+                  <h2>Transaction History</h2>
+                  <p>Every credit earned, spent, and 0-credit direct skill swap</p>
+                </div>
+              </div>
+            </div>
+            <div id="transactionsList" class="tx-list"></div>
+          </div>
+        </section>
+
+        <!-- ==================== VIEW: BUY CREDITS (DEMO ONLY) ==================== -->
+        <section id="view-buy-credits" class="view-section">
+          <div class="view-header-banner">
+            <div>
+              <div class="demo-only-pill">🧪 Demo-Only Feature · No Real Payment Required</div>
+              <h1>Buy Credits</h1>
+              <p>Top up your demo student wallet instantly to book more peer mentoring sessions. All purchases are recorded in your Wallet Transaction History.</p>
+            </div>
+            <div class="desk-balance-pill">
+              Current Balance: <strong id="buyCreditsBalance">10</strong> Credits
+            </div>
+          </div>
+
+          <div id="buyCreditsGrid" class="packages-grid reveal-on-scroll"></div>
+        </section>
+
+        <!-- ==================== VIEW: MY SESSIONS ==================== -->
+        <section id="view-sessions" class="view-section">
+          <div class="view-header-banner">
+            <div>
+              <h1>My Learning &amp; Swap Sessions</h1>
+              <p>Track your active bookings, join live study rooms, cancel with automatic credit refund, or complete sessions.</p>
+            </div>
+            <button class="btn-primary-dark" data-nav="book-session">+ Book Another Session</button>
+          </div>
+
+          <div class="tabs-bar">
+            <button class="tab-pill active" data-sess-tab="upcoming">Upcoming &amp; Booked</button>
+            <button class="tab-pill" data-sess-tab="completed">Completed</button>
+            <button class="tab-pill" data-sess-tab="cancelled">Cancelled / Refunded</button>
+          </div>
+
+          <div id="sessionsList" class="sessions-board"></div>
+        </section>
+
+        <!-- ==================== VIEW: MENTOR DESK ==================== -->
+        <section id="view-mentor" class="view-section">
+          <div class="view-header-banner">
+            <div>
+              <h1>Mentor Desk</h1>
+              <p>Manage the skills you teach, specify what you want to learn in return, and accept peer requests.</p>
+            </div>
+            <button class="btn-primary-dark" id="mentorAddOfferBtn">+ Add New Skill Offer</button>
+          </div>
+
+          <div class="mentor-split">
+            <div class="surface-card">
+              <div class="section-header">
+                <div class="section-title-group">
+                  <div>
+                    <h2>Incoming Peer Requests</h2>
+                    <p>Accept requests to schedule a session &amp; earn credits or swap skills</p>
+                  </div>
+                </div>
+              </div>
+              <div id="incomingRequestsList" class="incoming-list"></div>
+            </div>
+
+            <div class="surface-card">
+              <div class="section-header">
+                <div class="section-title-group">
+                  <div>
+                    <h2>Skills You Offer</h2>
+                    <p>Visible to all students in the Skill Marketplace</p>
+                  </div>
+                </div>
+              </div>
+              <div id="myOffersList" class="my-offers-list"></div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: BOOK / PROPOSE SWAP ==================== -->
+  <div id="bookingModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="bookingModalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <span class="modal-eyebrow" id="bookingSkillCategory">Skill Exchange</span>
+          <h3 id="bookingModalTitle">Book Session</h3>
+        </div>
+        <button class="icon-close" data-close-modal="bookingModal" aria-label="Close modal">✕</button>
+      </div>
+
+      <div id="bookingMentorSummary" class="modal-mentor-strip"></div>
+
+      <form id="bookingForm" class="modal-form">
+        <div class="mode-toggle-group">
+          <label class="mode-option">
+            <input type="radio" name="bookingMode" value="credits" checked />
+            <div class="mode-box">
+              <strong>Use Time-Credits</strong>
+              <span id="modalCreditCostLabel">Pay 3 credits</span>
+            </div>
+          </label>
+          <label class="mode-option">
+            <input type="radio" name="bookingMode" value="swap" />
+            <div class="mode-box">
+              <strong>⇄ 1-on-1 Skill Swap</strong>
+              <span>0 Credits · Teach a skill in return</span>
+            </div>
+          </label>
+        </div>
+
+        <div id="swapSkillPickerWrap" class="form-field hidden">
+          <label for="swapSkillSelect">Select a skill you will teach in return:</label>
+          <select id="swapSkillSelect"></select>
+          <small id="swapMatchHint" class="field-hint"></small>
+        </div>
+
+        <div class="form-field">
+          <label for="sessionSlotSelect">Preferred Time Slot</label>
+          <select id="sessionSlotSelect">
+            <option value="Today · 7:30 PM">Today · 7:30 PM</option>
+            <option value="Tomorrow · 4:00 PM">Tomorrow · 4:00 PM</option>
+            <option value="Tomorrow · 8:00 PM">Tomorrow · 8:00 PM</option>
+            <option value="Dec 16 · 5:30 PM">Dec 16 · 5:30 PM</option>
+          </select>
+        </div>
+
+        <div class="form-field">
+          <label for="bookingNoteInput">What do you want to learn in this session?</label>
+          <textarea id="bookingNoteInput" rows="3" placeholder="e.g., Help me understand HashMaps and practice 2 coding problems together..."></textarea>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn-secondary-outline" data-close-modal="bookingModal">Cancel</button>
+          <button type="submit" class="btn-primary-dark" id="confirmBookingBtn">Confirm Booking →</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: OFFER SKILL / POST LEARN REQUEST ==================== -->
+  <div id="createModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="createModalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <span class="modal-eyebrow" id="createModalEyebrow">Share Your Expertise</span>
+          <h3 id="createModalTitle">Offer a Skill to Peers</h3>
+        </div>
+        <button class="icon-close" data-close-modal="createModal" aria-label="Close modal">✕</button>
+      </div>
+
+      <form id="createForm" class="modal-form">
+        <input type="hidden" id="createTypeInput" value="offer" />
+
+        <div class="form-field">
+          <label for="createTitleInput" id="createTitleLabel">Skill You Can Teach</label>
+          <input id="createTitleInput" type="text" required placeholder="e.g., System Design Basics, Flutter, DSA..." />
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-field">
+            <label for="createCategoryInput">Category</label>
+            <select id="createCategoryInput">
+              <option value="Programming">Programming</option>
+              <option value="Web Dev">Web Dev</option>
+              <option value="Design">Design</option>
+              <option value="Data & AI">Data &amp; AI</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="createLevelInput">Level</label>
+            <select id="createLevelInput">
+              <option value="Beginner">Beginner</option>
+              <option value="Intermediate">Intermediate</option>
+              <option value="Advanced">Advanced</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-field">
+            <label for="createDurationInput">Duration (mins)</label>
+            <select id="createDurationInput">
+              <option value="30">30 min</option>
+              <option value="45">45 min</option>
+              <option value="60" selected>60 min</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="createCreditsInput" id="createCreditsLabel">Credits Per Session</label>
+            <input id="createCreditsInput" type="number" min="1" max="8" value="3" required />
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label for="createSwapWantInput" id="createSwapLabel">Skill You Want to Learn in Return (for 1-on-1 Swap)</label>
+          <input id="createSwapWantInput" type="text" placeholder="e.g., UI/UX Design, React.js" />
+        </div>
+
+        <div class="form-field">
+          <label for="createDescInput">Session Description / Learning Outcome</label>
+          <textarea id="createDescInput" rows="3" required placeholder="Describe what you will cover together in this session..."></textarea>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn-secondary-outline" data-close-modal="createModal">Cancel</button>
+          <button type="submit" class="btn-primary-dark" id="createSubmitBtn">Publish Offer →</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: LIVE PEER LEARNING ROOM ==================== -->
+  <div id="roomModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="roomTitle">
+    <div class="modal-card modal-card-wide">
+      <div class="modal-head">
+        <div>
+          <span class="modal-eyebrow" id="roomMetaBadge">Live Peer Classroom</span>
+          <h3 id="roomTitle">Java Programming with Rahul Kumar</h3>
+        </div>
+        <div class="room-head-actions">
+          <span class="live-timer-pill" id="roomTimer">⏱ 00:00</span>
+          <button class="icon-close" data-close-modal="roomModal" aria-label="Close classroom">✕</button>
+        </div>
+      </div>
+
+      <div class="room-grid">
+        <div class="room-notes-col">
+          <div class="room-panel-label">Shared Session Notes &amp; Code Pad</div>
+          <textarea id="roomSharedNotes" class="room-notes-pad" placeholder="Write shared concepts, code snippets, or action items here..."></textarea>
+          <div class="room-complete-box">
+            <div>
+              <strong>Finished learning together?</strong>
+              <p>Rate your peer to complete the session &amp; update stats.</p>
+            </div>
+            <div class="rating-stars" id="roomRatingStars" aria-label="Rate peer">
+              <button type="button" data-star="1" class="star-btn active">★</button>
+              <button type="button" data-star="2" class="star-btn active">★</button>
+              <button type="button" data-star="3" class="star-btn active">★</button>
+              <button type="button" data-star="4" class="star-btn active">★</button>
+              <button type="button" data-star="5" class="star-btn active">★</button>
+            </div>
+            <button id="completeSessionBtn" class="btn-primary-dark">✓ Complete Session</button>
+          </div>
+        </div>
+
+        <div class="room-chat-col">
+          <div class="room-panel-label">Peer Chat</div>
+          <div id="roomChatMessages" class="room-chat-messages"></div>
+          <form id="roomChatForm" class="room-chat-form">
+            <input id="roomChatInput" type="text" placeholder="Message your peer..." autocomplete="off" />
+            <button type="submit" class="btn-primary-dark">Send</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: BUY CREDITS CONFIRMATION (DEMO ONLY) ==================== -->
+  <div id="buyCreditsModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="buyModalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <span class="modal-eyebrow">Demo Credit Purchase · No Real Payment</span>
+          <h3 id="buyModalTitle">Confirm Demo Credit Purchase</h3>
+        </div>
+        <button class="icon-close" data-close-modal="buyCreditsModal" aria-label="Close modal">✕</button>
+      </div>
+
+      <div id="buyModalBody" class="modal-form"></div>
+
+      <div class="modal-footer" style="margin-top: 16px;">
+        <button type="button" class="btn-secondary-outline" data-close-modal="buyCreditsModal">Cancel</button>
+        <button type="button" id="confirmBuyCreditsBtn" class="btn-primary-dark">Confirm Demo Purchase →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Subtle Desktop Custom Cursor (Central Dot, Outline Ring & Soft Glow) -->
+  <div id="cursorGlow" class="cursor-glow" aria-hidden="true"></div>
+  <div id="cursorRing" class="cursor-ring" aria-hidden="true"></div>
+  <div id="cursorDot" class="cursor-dot" aria-hidden="true"></div>
+
+  <!-- Toast Container -->
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
